@@ -4,15 +4,15 @@
 
 Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用同一套分流规则，各设备独立选择节点。
 
-| 策略组名称（两端一致） | 服务 |
-| --- | --- |
-| `香港-影音社交` | YouTube、X / Twitter、Facebook、Instagram |
-| `香港-GitHub` | GitHub |
-| `台湾-Google` | Antigravity、Gemini 网页与 App、Google 通用服务、Google One、Google Payments 和其他 Google AI |
-| `台湾-TikTok` | TikTok |
-| `美国-GPT` | GPT / ChatGPT 和 OpenAI API |
+| 策略组名称（两端一致） | 服务 | Clash 自动测速和手选地区 | Clash 首次应用默认选择 |
+| --- | --- | --- | --- |
+| `影音社交` | YouTube、X / Twitter、Facebook、Instagram | 香港、台湾、美国 | 香港自动测速 |
+| `GitHub` | GitHub | 香港、台湾、美国 | 香港自动测速 |
+| `Google` | Antigravity、Gemini 网页与 App、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
+| `TikTok` | TikTok | 台湾 | 台湾自动测速 |
+| `GPT` | GPT / ChatGPT 和 OpenAI API | 台湾、美国 | 台湾自动测速 |
 
-Clash 的五个组各自默认测速选节点，也可以在各组手动固定。小火箭使用同名策略组，在客户端设置选节点方式。
+Clash 各组独立选择地区自动测速或固定节点。小火箭使用同名策略组，沿用设备上已有的候选节点和选点方式。
 
 ## 文件
 
@@ -32,25 +32,25 @@ mihomo/override.js
 README.md
 ```
 
-`.list` 使用两种客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6` 和 `IP-ASN`。客户端配置负责把每份清单指向相应的地区组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
+`.list` 使用两种客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6` 和 `IP-ASN`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
 
 ## 覆盖范围与来源
 
 ### GitHub
 
-`github.list` 单独指向 `香港-GitHub`。覆盖 GitHub 网站、Git 的 HTTPS 和 SSH 主机、API、Raw、Release、LFS、Actions、Packages、容器镜像、Pages、Codespaces 和 GitHub Copilot。GitHub 使用的共享云和第三方服务按各自的域名匹配。GitHub 规则排在社交和 GPT 的域名关键词前。 [GitHub 网络域名说明](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [GitHub Copilot 域名说明](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)
+`github.list` 单独指向 `GitHub`。覆盖 GitHub 网站、Git 的 HTTPS 和 SSH 主机、API、Raw、Release、LFS、Actions、Packages、容器镜像、Pages、Codespaces 和 GitHub Copilot。GitHub 使用的共享云和第三方服务按各自的域名匹配。GitHub 规则排在社交和 GPT 的域名关键词前。 [GitHub 网络域名说明](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [GitHub Copilot 域名说明](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)
 
 ### Google、Gemini 和 Antigravity
 
-Gemini 网页、iOS App、登录、上传和开发者 API 按 Google 清单走 `台湾-Google`。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Google AI Studio](https://aistudio.google.com/docs)
+Gemini 网页、iOS App、登录、上传和开发者 API 按 Google 清单走 `Google`。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Google AI Studio](https://aistudio.google.com/docs)
 
-Antigravity 的网站、Google OAuth、模型 API（如 `businessaicode.googleapis.com`、`cloudcode-pa.googleapis.com`）和安装包下载都匹配同一台湾组。桌面 App、CLI 和 IDE 的更新域名按完整主机名匹配。 [Antigravity 网络端点](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints) · [Google Cloud 部署说明](https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector)
+Antigravity 的网站、Google OAuth、模型 API（如 `businessaicode.googleapis.com`、`cloudcode-pa.googleapis.com`）和安装包下载都匹配 `Google`。桌面 App、CLI 和 IDE 的更新域名按完整主机名匹配。 [Antigravity 网络端点](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints) · [Google Cloud 部署说明](https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector)
 
-YouTube 播放、图片和 API 域名优先匹配 `香港-影音社交`。其他服务请求共享媒体域名 `googlevideo.com` 或 `ggpht.com` 时，也会走影音社交组。Google 共用登录、字体和存储走台湾，Meet 的实时媒体另有官方 IP 规则。 [Google Workspace 网络说明](https://knowledge.workspace.google.com/admin/security/firewall-and-proxy-settings) · [Meet 媒体网络要求](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)
+YouTube 播放、图片和 API 域名优先匹配 `影音社交`。其他服务请求共享媒体域名 `googlevideo.com` 或 `ggpht.com` 时，也会走影音社交组。Google 共用登录、字体和存储匹配 `Google`，Meet 的实时媒体另有官方 IP 规则。 [Google Workspace 网络说明](https://knowledge.workspace.google.com/admin/security/firewall-and-proxy-settings) · [Meet 媒体网络要求](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)
 
 ### Gemini 订阅付款
 
-- Gemini 网页的升级入口及转到 Google One 或 Google Payments 的结账请求均走 `台湾-Google`。付款页引入的第三方域名各按自身规则匹配。 [Google 的 Gemini 订阅说明](https://support.google.com/gemini/answer/14517446?co=GENIE.Platform%3DiOS)
+- Gemini 网页的升级入口及转到 Google One 或 Google Payments 的结账请求均走 `Google`。付款页引入的第三方域名各按自身规则匹配。 [Google 的 Gemini 订阅说明](https://support.google.com/gemini/answer/14517446?co=GENIE.Platform%3DiOS)
 - iOS 显示 Apple 内购确认时，Apple 商店和扣款请求沿用设备原有的 Apple 分流。若 App 打开 Google 网页结账，则采用上一条的域名分流。已有 Google One 订阅通常由最初的购买渠道管理。 [Google One 的 iOS 升级说明](https://support.google.com/googleone/answer/16476811?co=GENIE.Platform%3DiOS) · [Apple 账户付款方式](https://support.apple.com/111741)
 - 代理改变请求的出口 IP。Google 付款资料的国家或地区以及 Apple 商店地区由各自的账户资料决定。Google 可能对异常登录或付款要求额外验证，使用与实际账单地区相符的付款方式。 [Google 付款资料](https://support.google.com/paymentscenter/answer/9028746) · [Google 付款验证说明](https://support.google.com/paymentscenter/answer/7644078)
 
@@ -76,11 +76,11 @@ YouTube 播放、图片和 API 域名优先匹配 `香港-影音社交`。其他
 
 ## 覆盖优先的取舍
 
-- GPT 保留 Auth0、Stripe、Sentry、WorkOS、Cloudflare 验证等共享依赖。这些域名被其他软件使用时也会命中 `美国-GPT`。GPT 的图片和文件域名包含 `oaiusercontent.com`、`oaistatic.com` 及 Azure 存储和异步处理地址。字节系的 `ibyteimg.com` 由 TikTok 清单匹配。
+- GPT 保留 Auth0、Stripe、Sentry、WorkOS、Cloudflare 验证等共享依赖。这些域名被其他软件使用时也会命中 `GPT`。GPT 的图片和文件域名包含 `oaiusercontent.com`、`oaistatic.com` 及 Azure 存储和异步处理地址。字节系的 `ibyteimg.com` 由 TikTok 清单匹配。
 - 未采用 OpenAI 上游的 `IP-ASN,20473`：它覆盖 [Vultr 的网络](https://docs.vultr.com/vultr-ip-space)，会把无关云服务器一起划入 GPT。改用 OpenAI 官方发布的语音 IP 明细，并保留上游两条单 IP 规则。
 - TikTok 排除 CapCut、Trae、MarsCode、TikTok Music 的独立域名；X 排除独立的 `grok.com`；GPT 排除独立的 `sora.com`、`crixet.com`；Facebook 排除 WhatsApp、Oculus、Workplace 的独立域名。保留完成目标软件功能所用的共享依赖，因此这些其他软件访问共享域名时仍可能命中。
 - `USER-AGENT` 和 `PROCESS-NAME` 没有放入共享文件：两种客户端及不同操作系统的支持不一致。TikTok 使用域名和关键词匹配。广告/统计标记在导入时仅作为来源标注，不生成拦截规则。
-- Instagram 和 Facebook 共享的 `fbcdn.net`、`fbsbx.com`、Meta IP 和 AS32934 都在香港合并清单。其他 Meta 服务访问相同资源时也会命中。ASN 匹配依赖客户端的 ASN 数据库。
+- Instagram 和 Facebook 共享的 `fbcdn.net`、`fbsbx.com`、Meta IP 和 AS32934 都在影音社交清单。其他 Meta 服务访问相同资源时也会命中。ASN 匹配依赖客户端的 ASN 数据库。
 
 这些是已知依赖的扩充清单，无法保证未来所有功能或所有客户端版本永远不遗漏。此仓库保存的是上述来源的快照，**客户端刷新本仓库不等于实时合并上游变化**；上游新增域名、语音 IP 变更后仍需更新本仓库。
 
@@ -91,49 +91,60 @@ YouTube 播放、图片和 API 域名优先匹配 `香港-影音社交`。其他
 2. 维护五份 rules/*.list，供两个客户端共用。
 3. Shadowrocket 按表建立或重命名五个组，核对候选节点地区，再更新并启用 routing.sgmodule。
 4. Clash Party 导入 override.js 为 JavaScript 覆写，绑定当前订阅并重新应用。
-5. Clash Verge Rev 将同一份 override.js 全文粘贴到当前订阅的扩展脚本，保存并重新应用。
-6. 确认 Clash 五个组默认选中自动测速，五份清单均已下载，再从连接日志核对出口。
+5. Clash Verge Rev 将同一份 override.js 全文粘贴到当前订阅的扩展脚本并保存。
+6. 按表核对 Clash 五个组的首次应用默认选择及已下载的规则集，从连接日志确认实际出口。
 7. 更新服务域名时修改对应的 .list，保留 YouTube 优先于 Google 通用规则的顺序。
 ```
 
 ## Shadowrocket
 
-1. 备份当前配置。在「配置 → 当前配置的 ⓘ → 代理分组」按表建立或重命名五个组。旧的 `美国手动` 对应 `台湾-Google`，改名后把候选节点换成台湾节点。需要手选的组使用 `select`，需要自动测速的组使用 `url-test`。
-2. 在「配置 → 模块 → +」导入以下地址并启用。已导入同一地址时直接更新模块。升级前关闭设备上以前下载的精简版。
+1. 备份当前配置。在「配置 → 当前配置的 ⓘ → 代理分组」重命名下表中的现有组，沿用各组的候选节点和选点方式。新配置可直接按表建立五个组，手选用 `select`，自动测速用 `url-test`。若配置、自定义规则或其他模块引用了旧组名，同步更新引用。
+
+   | 旧组名 | 新组名 |
+   | --- | --- |
+   | `香港-影音社交` | `影音社交` |
+   | `香港-GitHub` | `GitHub` |
+   | `台湾-Google` | `Google` |
+   | `台湾-TikTok` | `TikTok` |
+   | `美国-GPT` | `GPT` |
+
+2. 完成重命名后，在「配置 → 模块」刷新已安装的分流模块。首次安装时点「+」导入以下地址并启用。曾下载精简版模块的设备可先停用精简版。
 
    ```text
    https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/shadowrocket/routing.sgmodule
    ```
 
 3. 使用或编译当前配置，确认五份规则均已下载。将全局路由设为「配置」，检查各组当前节点后重新连接。
-4. 自定义规则或其他模块如果引用了旧组名或旧影音社交清单，请同步更新。已有其他模块匹配相同域名时，按连接日志调整模块顺序。
+4. 其他模块如引用旧影音社交清单，请同步更新。已有多个模块匹配相同域名时，按连接日志核对模块顺序。
 
-域名规则变化后，在「规则集 URL」刷新资源，并使用/编译配置；模块文件变化后，先更新模块再重新应用。仅刷新模块不等于所有规则资源都已重新加载。
+增删域名或 IP 后，在「规则集 URL」刷新资源，再使用或编译当前配置。模块有改动时，更新模块后重新应用配置。
 
-## Clash Party / Clash Verge Rev
+## Clash Verge Rev / Clash Party
 
-共用脚本地址：
+两款客户端使用同一份 [override.js](mihomo/override.js)。远程地址如下。
 
 ```text
 https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/override.js
 ```
 
-- **Clash Party**：在「覆写」导入这个远程 JS；也可以新建 JavaScript 覆写并粘贴全文。把覆写关联到正在使用的订阅，保存后重新应用订阅。
-- **Clash Verge Rev**：右键当前订阅，打开「扩展脚本」，粘贴脚本全文并保存、重新应用。已有脚本时先备份并合并逻辑，文件中保留一个 `main(config)` 入口。
+### Clash Verge Rev 导入或升级
 
-切换到「规则」模式。五个 `select` 组默认选中各自的「自动测速」子组。点选具体节点后，该组固定使用所选节点，切回「自动测速」即可恢复自动。支持 `hidden` 的客户端会在顶层隐藏测速子组，子组仍可在各组内选择。 [Mihomo 策略组参数](https://wiki.metacubex.one/en/config/proxy-groups/)
+1. 打开新版 `override.js` 并复制全文。升级前记下各组已固定的节点。
+2. 在「订阅」中右键当前订阅，打开「扩展脚本」，粘贴脚本全文并保存。若扩展中还有其他自定义逻辑，先备份，再将新版项目逻辑与这些自定义逻辑合并到同一个 `main(config)`。
+3. 切换到「规则」模式，在「代理」页确认五个业务组。如果界面未刷新，回到「订阅」点「重新激活订阅」。改名后，在对应的新组里重新选择之前固定的节点。 [Verge 扩展文档](https://www.clashverge.dev/guide/extend.html) · [保存与重新应用](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/pages/profiles.tsx)
+4. 在「规则 → 规则集合」核对五个以 `prr-` 开头的规则集。Mihomo 每 `86400` 秒刷新五份 `.list`。增删清单中的域名或 IP 后，可点「更新全部」立即拉取。策略组、默认地区或规则顺序改动时，重复第 2 步更新本地脚本。 [Verge 规则集合界面](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/components/rule/provider-button.tsx)
 
-手动和自动候选都按节点名称中的地区名、英文缩写或旗帜筛选。使用 `proxy-providers` 时由提供者负责自己的健康检查。没有匹配节点的自动子组使用 `REJECT`。连接日志可核对实际出口。
+### Clash Party 导入或升级
 
-脚本把本项目的五条 `RULE-SET` 放到原规则前面，重新应用时替换本项目的旧组和旧规则。自定义规则或组若引用了旧的独立社交规则集或旧组名，请同步更新。其他覆写若之后又重写规则或代理组，需调整执行顺序。
+在「覆写」导入远程 JS，或新建 JavaScript 覆写并粘贴全文。将覆写关联到当前订阅，保存后重新应用。升级时刷新已导入的远程覆写，或用新版脚本替换粘贴的内容。
 
-Mihomo 每 `86400` 秒更新五份 `.list`，也可在客户端手动更新规则集合。升级时，Party 需要更新远程覆写或重新粘贴，Verge Rev 需要重新粘贴并保存。
+### 选择地区自动测速或手选节点
 
-### 查看组内服务与选择自动组
+在「代理」页展开业务组。选择「香港自动测速」「台湾自动测速」或「美国自动测速」，由相应地区自动组选择节点。各业务组共享地区测速结果，仍可独立选不同地区。Verge 隐藏地区测速组的独立卡片。表中所列地区的具体节点也显示在业务组中，可先测速再点选节点固定。重新选择地区自动测速即可恢复自动。 [Mihomo 自动测速组](https://wiki.metacubex.one/config/proxy-groups/url-test/) · [Verge 代理页实现](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/components/proxy/use-render-list.ts)
 
-服务对应关系见本页顶部的表。客户端支持查看规则集时，`prr-instagram-x-youtube-facebook` 对应 `香港-影音社交`，`prr-github` 对应 `香港-GitHub`。组内条目均可用于选节点。 [Mihomo 策略组参数](https://wiki.metacubex.one/en/config/proxy-groups/)
+手动和自动候选都按节点名称中的地区名、英文缩写或旗帜筛选。使用 `proxy-providers` 时，由各提供者执行健康检查。地区自动组没有候选节点时使用 `REJECT`，可以在业务组内改选有可用节点的选项。
 
-`url-test` 是 Mihomo 内置的测速策略，订阅 YAML 本身即可配置。这里的 JavaScript 将策略组加入现有订阅。如果一个手动 `select` 组把自动组列在 `proxies` 里，点击这个组就会委托它持续测速选择实际节点。直接在自动组里指定某个实际节点时，支持固定选择的客户端可能会固定该节点。 [Mihomo 自动测速组](https://wiki.metacubex.one/en/config/proxy-groups/url-test/) · [Mihomo 节点选择接口](https://wiki.metacubex.one/en/api/)
+脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x-youtube-facebook` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
 
 ## 验收与维护
 
@@ -144,9 +155,9 @@ Mihomo 每 `86400` 秒更新五份 `.list`，也可在客户端手动更新规�
 | 服务 | 建议测试 |
 | --- | --- |
 | Gemini 网页与 iOS App | 在连接日志分别检查首页、登录、对话、上传图片、Gemini Live 以及打开升级页面的分流 |
-| Google 与 YouTube | 核对 Antigravity 登录、模型调用、检查更新，以及 AI Studio、Flow、NotebookLM、Google One 的台湾出口和 YouTube 的香港出口 |
+| Google 与 YouTube | 核对 Antigravity 登录、模型调用、检查更新和 AI Studio、Flow、NotebookLM、Google One 是否匹配 `Google`。确认 YouTube 优先匹配 `影音社交` |
 | GPT | 登录、文字对话、上传图片/文件、生成并下载图片、语音对话 |
-| GitHub | 打开仓库、拉取代码、下载 Raw 和 Release 文件，核对 `香港-GitHub` 组的节点 |
+| GitHub | 打开仓库、拉取代码、下载 Raw 和 Release 文件，核对 `GitHub` 组的节点 |
 | Instagram | 动态图片、Reels、Story、私信附件、上传 |
 | X | 登录、图片、视频、发帖附件、私信、Spaces |
 | TikTok | 视频播放、图片帖、私信贴纸、上传、直播、Shop（账号可用时） |
@@ -154,11 +165,11 @@ Mihomo 每 `86400` 秒更新五份 `.list`，也可在客户端手动更新规�
 
 语音、直播和通话还要求所选节点及客户端能承载相应流量。IP 条目使用 `no-resolve`，在目的 IP 已知时参与匹配。必要时检查节点的 UDP 支持。
 
-TikTok 的出口由 `台湾-TikTok` 选择，账号地区、SIM 和定位由客户端和设备各自管理。
+TikTok 的出口由 `TikTok` 选择，账号地区、SIM 和定位由客户端和设备各自管理。
 
 增删域名时编辑对应的 `.list`。修改分流映射时同步更新 Shadowrocket 模块和 Clash 脚本。停用时在客户端关闭模块或取消覆写关联，再重新应用原配置。
 
-Mihomo v1.19.34 已加载五份清单共 1354 条规则，并通过 54 项本机匹配检查。另用模拟节点验证了五组的默认自动选择、Google 组的手动固定和恢复自动。iOS 实机以 Shadowrocket 的连接日志为准。
+此前用 Mihomo v1.19.34 验证了五份清单共 1354 条规则，通过 54 项本机匹配检查。iOS 实机以 Shadowrocket 的连接日志为准。
 
 ## 格式与域名参考
 
