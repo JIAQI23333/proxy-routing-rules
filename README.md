@@ -6,9 +6,9 @@ Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用同一套分
 
 | 策略组名称（两端一致） | 服务 | Clash 自动测速和手选地区 | Clash 首次应用默认选择 |
 | --- | --- | --- | --- |
-| `影音社交` | YouTube、X / Twitter、Facebook、Instagram | 香港、台湾、美国 | 香港自动测速 |
+| `影音社交` | X / Twitter、Facebook、Instagram | 香港、台湾、美国 | 香港自动测速 |
 | `GitHub` | GitHub | 香港、台湾、美国 | 香港自动测速 |
-| `Google` | Antigravity、Gemini 网页与 App、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
+| `Google` | Antigravity、Gemini 网页与 App、YouTube、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
 | `TikTok` | TikTok | 台湾 | 台湾自动测速 |
 | `GPT` | GPT / ChatGPT 和 OpenAI API | 台湾、美国 | 台湾自动测速 |
 
@@ -40,13 +40,15 @@ README.md
 
 `github.list` 单独指向 `GitHub`。覆盖 GitHub 网站、Git 的 HTTPS 和 SSH 主机、API、Raw、Release、LFS、Actions、Packages、容器镜像、Pages、Codespaces 和 GitHub Copilot。GitHub 使用的共享云和第三方服务按各自的域名匹配。GitHub 规则排在社交和 GPT 的域名关键词前。 [GitHub 网络域名说明](https://docs.github.com/en/actions/reference/runners/self-hosted-runners) · [GitHub Copilot 域名说明](https://docs.github.com/en/copilot/reference/copilot-allowlist-reference)
 
-### Google、Gemini 和 Antigravity
+### Google、Gemini、Antigravity 和 YouTube
 
-Gemini 网页、iOS App、登录、上传和开发者 API 按 Google 清单走 `Google`。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Google AI Studio](https://aistudio.google.com/docs)
+Gemini 网页、iOS App、登录、上传和开发者 API 按 Google 清单走 `Google`。iOS 流量中出现的 `app-analytics-services.com` 和 `app-analytics-services-att.com` 也走该组，使用同一 Firebase Analytics 域名的其他 App 会一并命中。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Firebase iOS SDK 端点记录](https://github.com/firebase/firebase-ios-sdk/issues/16728) · [Firebase ATT 域名说明](https://github.com/firebase/firebase-ios-sdk/issues/12735)
 
 Antigravity 的网站、Google OAuth、模型 API（如 `businessaicode.googleapis.com`、`cloudcode-pa.googleapis.com`）和安装包下载都匹配 `Google`。桌面 App、CLI 和 IDE 的更新域名按完整主机名匹配。 [Antigravity 网络端点](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints) · [Google Cloud 部署说明](https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector)
 
-YouTube 播放、图片和 API 域名优先匹配 `影音社交`。其他服务请求共享媒体域名 `googlevideo.com` 或 `ggpht.com` 时，也会走影音社交组。Google 共用登录、字体和存储匹配 `Google`，Meet 的实时媒体另有官方 IP 规则。 [Google Workspace 网络说明](https://knowledge.workspace.google.com/admin/security/firewall-and-proxy-settings) · [Meet 媒体网络要求](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)
+YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一走 `Google`。Gemini 与 YouTube 共用的 `i.ytimg.com`、`yt3.ggpht.com` 和 `www.youtube.com` 使用同一策略组。Google 共用登录、字体和存储也匹配该组，Meet 的实时媒体另有官方 IP 规则。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Meet 媒体网络要求](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)
+
+`instagram-x-youtube-facebook.list` 沿用原有文件名供已安装的客户端刷新，内容覆盖 Instagram、X 和 Facebook。更新本次迁移时同时刷新这份清单和 `google.list`。
 
 ### Gemini 订阅付款
 
@@ -93,7 +95,7 @@ YouTube 播放、图片和 API 域名优先匹配 `影音社交`。其他服务�
 4. Clash Party 导入 override.js 为 JavaScript 覆写，绑定当前订阅并重新应用。
 5. Clash Verge Rev 将同一份 override.js 全文粘贴到当前订阅的扩展脚本并保存。
 6. 按表核对 Clash 五个组的首次应用默认选择及已下载的规则集，从连接日志确认实际出口。
-7. 更新服务域名时修改对应的 .list，保留 YouTube 优先于 Google 通用规则的顺序。
+7. 更新服务域名时修改对应的 .list，客户端刷新涉及的规则集。
 ```
 
 ## Shadowrocket
@@ -155,7 +157,7 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 | 服务 | 建议测试 |
 | --- | --- |
 | Gemini 网页与 iOS App | 在连接日志分别检查首页、登录、对话、上传图片、Gemini Live 以及打开升级页面的分流 |
-| Google 与 YouTube | 核对 Antigravity 登录、模型调用、检查更新和 AI Studio、Flow、NotebookLM、Google One 是否匹配 `Google`。确认 YouTube 优先匹配 `影音社交` |
+| Google 与 YouTube | 核对 Antigravity 登录、模型调用、检查更新和 AI Studio、Flow、NotebookLM、Google One 是否匹配 `Google`。确认 YouTube 播放、缩略图和 Gemini 的共享媒体也走 `Google` |
 | GPT | 登录、文字对话、上传图片/文件、生成并下载图片、语音对话 |
 | GitHub | 打开仓库、拉取代码、下载 Raw 和 Release 文件，核对 `GitHub` 组的节点 |
 | Instagram | 动态图片、Reels、Story、私信附件、上传 |

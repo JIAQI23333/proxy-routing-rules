@@ -1,5 +1,5 @@
-# NAME: Google services, Gemini and Antigravity
-# UPDATED: 2026-11-25
+# NAME: Google services, Gemini, Antigravity and YouTube
+# UPDATED: 2026-12-03
 # SOURCE: https://aistudio.google.com/docs
 # SOURCE: https://deepmind.google/models/
 # SOURCE: https://labs.google/
@@ -8,12 +8,13 @@
 # SOURCE: https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams
 # SOURCE: https://www.google.com/supported_domains
 # SOURCE: https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings
+# SOURCE: https://github.com/firebase/firebase-ios-sdk/issues/16728
+# SOURCE: https://github.com/firebase/firebase-ios-sdk/issues/12735
 # SOURCE: https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints
 # SOURCE: https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
 # SOURCE: https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/api/update/darwin-arm64/stable/latest
 
 # The suffixes below match Gemini web/iOS, AI Studio, NotebookLM, Flow and Labs.
-# Match the YouTube list first for YouTube media and API hosts.
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,deepmind.com
@@ -26,9 +27,30 @@ DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-ide-auto-updater-974169037036.us-central1.run.app
 
+# YouTube, embedded players, and media delivery.
+# SOURCE: https://github.com/v2fly/domain-list-community/blob/41504eae2a11f305fe88cfc605cf6c105a80bf5a/data/youtube
+# LICENSE: MIT; see ../licenses/LICENSE-v2fly-MIT
+DOMAIN-SUFFIX,ggpht.cn
+DOMAIN-SUFFIX,ggpht.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,withyoutube.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,youtube
+DOMAIN-SUFFIX,youtube-nocookie.com
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,youtubeeducation.com
+DOMAIN-SUFFIX,youtubekids.com
+DOMAIN-SUFFIX,ytimg.com
+DOMAIN,wide-youtube.l.google.com
+DOMAIN,youtube-ui.l.google.com
+DOMAIN,youtube.googleapis.com
+DOMAIN,youtubei.googleapis.com
+
 # Google services, sign-in, APIs, downloads, assets and shared infrastructure.
 DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,android.com
+DOMAIN-SUFFIX,app-analytics-services-att.com
+DOMAIN-SUFFIX,app-analytics-services.com
 DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogspot.com

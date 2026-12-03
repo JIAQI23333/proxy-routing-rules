@@ -7,7 +7,7 @@ function main(config) {
     tw: { auto: "台湾自动测速", filter: "(台湾|台灣|臺灣|台北|臺北|🇹🇼|taiwan|taipei|(^|[^a-z])tw([^a-z]|$))" },
     us: { auto: "美国自动测速", filter: "(美国|美國|🇺🇸|united[ _-]?states|(^|[^a-z])(us|usa)([^a-z]|$))" }
   };
-  // YouTube must precede general Google suffixes, and GitHub must precede service keywords.
+  // GitHub must precede service keywords. Keep existing provider IDs for installed profiles.
   var routes = [
     { id: "github", group: "GitHub", legacy: "香港-GitHub", regions: ["hk", "tw", "us"] },
     { id: "instagram-x-youtube-facebook", group: "影音社交", legacy: "香港-影音社交", regions: ["hk", "tw", "us"] },

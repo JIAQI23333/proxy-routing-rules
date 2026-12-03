@@ -1,25 +1,7 @@
-# NAME: Instagram, X, YouTube and Facebook
-# UPDATED: 2026-11-25
+# NAME: Instagram, X and Facebook
+# UPDATED: 2026-12-03
 # LICENSE: GPL-2.0; see ../licenses/LICENSE-GPL-2.0 and ../licenses/LICENSE-v2fly-MIT
-# Keep this list before general Google rules in both clients.
-
-# YouTube, embedded players, and media delivery
-# SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/youtube
-DOMAIN-SUFFIX,ggpht.cn
-DOMAIN-SUFFIX,ggpht.com
-DOMAIN-SUFFIX,googlevideo.com
-DOMAIN-SUFFIX,withyoutube.com
-DOMAIN-SUFFIX,youtu.be
-DOMAIN-SUFFIX,youtube
-DOMAIN-SUFFIX,youtube-nocookie.com
-DOMAIN-SUFFIX,youtube.com
-DOMAIN-SUFFIX,youtubeeducation.com
-DOMAIN-SUFFIX,youtubekids.com
-DOMAIN-SUFFIX,ytimg.com
-DOMAIN,wide-youtube.l.google.com
-DOMAIN,youtube-ui.l.google.com
-DOMAIN,youtube.googleapis.com
-DOMAIN,youtubei.googleapis.com
+# Existing clients use this filename. YouTube rules are in google.list.
 
 # Instagram
 # SOURCE: https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket/Instagram/Instagram.list
