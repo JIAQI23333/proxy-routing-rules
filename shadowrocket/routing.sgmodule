@@ -1,10 +1,10 @@
 #!name=个人分流规则
-#!desc=按服务分流至 GitHub、影音社交、Google（含 Gemini 和 Antigravity）、TikTok 和 GPT 策略组。
+#!desc=按服务分流至 GitHub、影音社交、Google（含 Gemini、Antigravity 和 YouTube）、TikTok 和 GPT 策略组。
 
 # This module references existing local groups; it contains no proxy credentials.
 [Rule]
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/github.list,GitHub
-RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/instagram-x-youtube-facebook.list,影音社交
+RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/instagram-x-facebook.list,影音社交
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/google.list,Google
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/tiktok.list,TikTok
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/gpt.list,GPT

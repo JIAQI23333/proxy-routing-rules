@@ -1,5 +1,5 @@
 # NAME: Google services, Gemini, Antigravity and YouTube
-# UPDATED: 2026-12-03
+# UPDATED: 2026-12-04
 # SOURCE: https://aistudio.google.com/docs
 # SOURCE: https://deepmind.google/models/
 # SOURCE: https://labs.google/
@@ -8,21 +8,32 @@
 # SOURCE: https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams
 # SOURCE: https://www.google.com/supported_domains
 # SOURCE: https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings
+# SOURCE: https://gemini.google/desktop/
+# SOURCE: https://github.com/MetaCubeX/meta-rules-dat/issues/170
+# SOURCE: https://github.com/SukkaW/Surge/blob/master/Source/non_ip/ai.conf
 # SOURCE: https://github.com/firebase/firebase-ios-sdk/issues/16728
 # SOURCE: https://github.com/firebase/firebase-ios-sdk/issues/12735
+# SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/google
+# SOURCE: https://github.com/v2fly/domain-list-community/blob/master/data/firebase
+# SOURCE: https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Shadowrocket/Google/Google.list
+# SOURCE: https://antigravity.google/download
 # SOURCE: https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints
 # SOURCE: https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector
 # SOURCE: https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/api/update/darwin-arm64/stable/latest
+# SOURCE: https://antigravity-auto-updater-974169037036.us-central1.run.app/api/update/win32-arm64-user/stable/latest
 
-# The suffixes below match Gemini web/iOS, AI Studio, NotebookLM, Flow and Labs.
+# Gemini web/iOS/desktop and related AI services also use the shared Google suffixes below.
+# This includes webchannel-robinfrontend-pa.googleapis.com and desktop downloads from dl.google.com.
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,flowmusic.app
+DOMAIN,g.ai
 DOMAIN-SUFFIX,gemini-api-docs-mcp.dev
 
-# Antigravity website, OAuth, model APIs and downloads match the shared Google suffixes.
-# The CLI, desktop app and IDE update manifests also use these dedicated Cloud Run hosts.
+# Antigravity on macOS and Windows uses shared Google hosts for OAuth, APIs, and downloads.
+# The legacy desktop app, current desktop app, IDE and CLI have dedicated update hosts.
+DOMAIN,antigravity-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-ide-auto-updater-974169037036.us-central1.run.app
@@ -46,12 +57,18 @@ DOMAIN,youtube-ui.l.google.com
 DOMAIN,youtube.googleapis.com
 DOMAIN,youtubei.googleapis.com
 
+# Google Analytics for Firebase and Apple-platform SDK settings.
+DOMAIN-SUFFIX,app-analytics-services-att.com
+DOMAIN-SUFFIX,app-analytics-services.com
+DOMAIN-SUFFIX,app-measurement-cn.com
+DOMAIN-SUFFIX,app-measurement.com
+DOMAIN-SUFFIX,app-measurement.net
+DOMAIN,firebase-settings.crashlytics.com
+DOMAIN,update.crashlytics.com
+
 # Google services, sign-in, APIs, downloads, assets and shared infrastructure.
 DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,android.com
-DOMAIN-SUFFIX,app-analytics-services-att.com
-DOMAIN-SUFFIX,app-analytics-services.com
-DOMAIN-SUFFIX,app-measurement.com
 DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogspot.com
 DOMAIN-SUFFIX,chrome.com

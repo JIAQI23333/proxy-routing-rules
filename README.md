@@ -8,7 +8,7 @@ Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用同一套分
 | --- | --- | --- | --- |
 | `影音社交` | X / Twitter、Facebook、Instagram | 香港、台湾、美国 | 香港自动测速 |
 | `GitHub` | GitHub | 香港、台湾、美国 | 香港自动测速 |
-| `Google` | Antigravity、Gemini 网页与 App、YouTube、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
+| `Google` | Antigravity、Gemini（网页、移动端和桌面端）、YouTube、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
 | `TikTok` | TikTok | 台湾 | 台湾自动测速 |
 | `GPT` | GPT / ChatGPT 和 OpenAI API | 台湾、美国 | 台湾自动测速 |
 
@@ -21,7 +21,7 @@ rules/
   github.list
   google.list
   gpt.list
-  instagram-x-youtube-facebook.list
+  instagram-x-facebook.list
   tiktok.list
 licenses/
   LICENSE-MIT
@@ -32,7 +32,7 @@ mihomo/override.js
 README.md
 ```
 
-`.list` 使用两种客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6` 和 `IP-ASN`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
+`.list` 使用三个客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6` 和 `IP-ASN`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
 
 ## 覆盖范围与来源
 
@@ -42,13 +42,23 @@ README.md
 
 ### Google、Gemini、Antigravity 和 YouTube
 
-Gemini 网页、iOS App、登录、上传和开发者 API 按 Google 清单走 `Google`。iOS 流量中出现的 `app-analytics-services.com` 和 `app-analytics-services-att.com` 也走该组，使用同一 Firebase Analytics 域名的其他 App 会一并命中。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Firebase iOS SDK 端点记录](https://github.com/firebase/firebase-ios-sdk/issues/16728) · [Firebase ATT 域名说明](https://github.com/firebase/firebase-ios-sdk/issues/12735)
+Gemini 网页、iOS App、macOS 和 Windows 官方桌面版的已知登录、对话、上传及开发者 API 走 `Google`。iOS 日志中报告的 WebChannel 主机命中 `googleapis.com`。官方桌面下载入口 `gemini.google` 和安装包主机 `dl.google.com` 已匹配该组。AI Studio、NotebookLM、Flow、Flow Music、Vertex AI，以及搜索、Gmail、Drive、Google Play、Google One 和 Meet 也走该组。 [Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Gemini 桌面下载](https://gemini.google/desktop/) · [MetaCubeX 的 iOS 请求记录](https://github.com/MetaCubeX/meta-rules-dat/issues/170)
 
-Antigravity 的网站、Google OAuth、模型 API（如 `businessaicode.googleapis.com`、`cloudcode-pa.googleapis.com`）和安装包下载都匹配 `Google`。桌面 App、CLI 和 IDE 的更新域名按完整主机名匹配。 [Antigravity 网络端点](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints) · [Google Cloud 部署说明](https://docs.cloud.google.com/docs/security/compliance/deploy-antigravity-us-public-sector)
+Firebase Analytics 的 `app-analytics-services.com`、`app-analytics-services-att.com`、`app-measurement` 的已知变体和 Crashlytics 的两个设置及更新主机走 `Google`。使用这些共享 SDK 主机的其他 App 也会命中。 [Firebase iOS SDK 端点记录](https://github.com/firebase/firebase-ios-sdk/issues/16728) · [Firebase ATT 域名说明](https://github.com/firebase/firebase-ios-sdk/issues/12735) · [v2fly Firebase 清单](https://github.com/v2fly/domain-list-community/blob/master/data/firebase) · [blackmatrix7 Google 清单](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Shadowrocket/Google/Google.list)
+
+Antigravity 的网站、Google OAuth、模型 API（如 `businessaicode.googleapis.com`、`cloudcode-pa.googleapis.com`）及 macOS、Windows 安装包匹配 `Google`。当前桌面 App、CLI、独立 IDE 和旧版桌面更新服务使用完整主机名规则。App 安装包采用 `storage.googleapis.com`，独立 IDE 的安装包采用 `gvt1.com` 下的下载主机。IDE 插件市场及第三方集成按各自域名匹配。 [Antigravity 下载](https://antigravity.google/download) · [官方网络端点](https://antigravity.google/docs/enterprise/#network-allowlists-and-mtls-endpoints) · [旧版 Windows 更新记录](https://github.com/ScoopInstaller/Extras/issues/17094)
 
 YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一走 `Google`。Gemini 与 YouTube 共用的 `i.ytimg.com`、`yt3.ggpht.com` 和 `www.youtube.com` 使用同一策略组。Google 共用登录、字体和存储也匹配该组，Meet 的实时媒体另有官方 IP 规则。 [Google Gemini 防火墙说明](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/gemini-app-firewall-settings) · [Meet 媒体网络要求](https://knowledge.workspace.google.com/admin/meet/prepare-your-network-for-meet-meetings-and-live-streams)
 
-`instagram-x-youtube-facebook.list` 沿用原有文件名供已安装的客户端刷新，内容覆盖 Instagram、X 和 Facebook。更新本次迁移时同时刷新这份清单和 `google.list`。
+### 社交规则集改名
+
+Instagram、X 和 Facebook 使用 `instagram-x-facebook.list`，Mihomo 规则集名为 `prr-instagram-x-facebook`。从旧版升级时，先更新客户端模块或 JS，再刷新规则集。手动引用过 `instagram-x-youtube-facebook.list` 或 `prr-instagram-x-youtube-facebook` 的配置需要同步改名。
+
+| 客户端 | 本次升级位置 |
+| --- | --- |
+| Shadowrocket | 「配置 → 模块」更新 `routing.sgmodule`，启用后重新应用当前配置，再到「规则集 URL」刷新 `google.list` 和 `instagram-x-facebook.list`。 |
+| Clash Verge Rev | 「订阅 → 右键当前订阅 → 扩展脚本」替换 `override.js` 并保存。重新激活订阅，在「规则 → 规则集合」更新全部。 |
+| Clash Party | 在「覆写」点击远程 `override.js` 条目的刷新按钮，或编辑本地覆写替换全文。确认覆写绑定当前订阅，再重新应用。 |
 
 ### Gemini 订阅付款
 
@@ -81,7 +91,7 @@ YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一
 - GPT 保留 Auth0、Stripe、Sentry、WorkOS、Cloudflare 验证等共享依赖。这些域名被其他软件使用时也会命中 `GPT`。GPT 的图片和文件域名包含 `oaiusercontent.com`、`oaistatic.com` 及 Azure 存储和异步处理地址。字节系的 `ibyteimg.com` 由 TikTok 清单匹配。
 - 未采用 OpenAI 上游的 `IP-ASN,20473`：它覆盖 [Vultr 的网络](https://docs.vultr.com/vultr-ip-space)，会把无关云服务器一起划入 GPT。改用 OpenAI 官方发布的语音 IP 明细，并保留上游两条单 IP 规则。
 - TikTok 排除 CapCut、Trae、MarsCode、TikTok Music 的独立域名；X 排除独立的 `grok.com`；GPT 排除独立的 `sora.com`、`crixet.com`；Facebook 排除 WhatsApp、Oculus、Workplace 的独立域名。保留完成目标软件功能所用的共享依赖，因此这些其他软件访问共享域名时仍可能命中。
-- `USER-AGENT` 和 `PROCESS-NAME` 没有放入共享文件：两种客户端及不同操作系统的支持不一致。TikTok 使用域名和关键词匹配。广告/统计标记在导入时仅作为来源标注，不生成拦截规则。
+- 共享文件按网络规则分流。TikTok 使用域名和关键词匹配。广告与统计条目和其他条目一样，由各自的策略组接管。
 - Instagram 和 Facebook 共享的 `fbcdn.net`、`fbsbx.com`、Meta IP 和 AS32934 都在影音社交清单。其他 Meta 服务访问相同资源时也会命中。ASN 匹配依赖客户端的 ASN 数据库。
 
 这些是已知依赖的扩充清单，无法保证未来所有功能或所有客户端版本永远不遗漏。此仓库保存的是上述来源的快照，**客户端刷新本仓库不等于实时合并上游变化**；上游新增域名、语音 IP 变更后仍需更新本仓库。
@@ -90,7 +100,7 @@ YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一
 
 ```text
 1. 使用 JIAQI23333/proxy-routing-rules 公开仓库的 main 分支。
-2. 维护五份 rules/*.list，供两个客户端共用。
+2. 维护五份 rules/*.list，供三个客户端共用。
 3. Shadowrocket 按表建立或重命名五个组，核对候选节点地区，再更新并启用 routing.sgmodule。
 4. Clash Party 导入 override.js 为 JavaScript 覆写，绑定当前订阅并重新应用。
 5. Clash Verge Rev 将同一份 override.js 全文粘贴到当前订阅的扩展脚本并保存。
@@ -123,7 +133,7 @@ YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一
 
 ## Clash Verge Rev / Clash Party
 
-两款客户端使用同一份 [override.js](mihomo/override.js)。远程地址如下。
+两款客户端使用同一份 [override.js](mihomo/override.js)。两端都能在 `main(config)` 中写入 Mihomo 路由规则，包含可选的进程规则。共用脚本使用两端兼容的 JavaScript 和 Mihomo 配置字段。本项目当前按域名和 IP 分流。 [Verge 自定义脚本](https://www.clashverge.dev/guide/script.html) · [Party 脚本入口](https://github.com/mihomo-party-org/clash-party/blob/main/src/main/core/factory.ts)
 
 ```text
 https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/override.js
@@ -146,7 +156,7 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 
 手动和自动候选都按节点名称中的地区名、英文缩写或旗帜筛选。使用 `proxy-providers` 时，由各提供者执行健康检查。地区自动组没有候选节点时使用 `REJECT`，可以在业务组内改选有可用节点的选项。
 
-脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x-youtube-facebook` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
+脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x-facebook` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
 
 ## 验收与维护
 
@@ -156,8 +166,9 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 
 | 服务 | 建议测试 |
 | --- | --- |
-| Gemini 网页与 iOS App | 在连接日志分别检查首页、登录、对话、上传图片、Gemini Live 以及打开升级页面的分流 |
-| Google 与 YouTube | 核对 Antigravity 登录、模型调用、检查更新和 AI Studio、Flow、NotebookLM、Google One 是否匹配 `Google`。确认 YouTube 播放、缩略图和 Gemini 的共享媒体也走 `Google` |
+| Gemini iOS、macOS、Windows 与网页 | 逐端在连接日志检查登录、对话、上传、当前客户端支持的 Live 或屏幕共享及升级。桌面端另检查下载安装包和应用内更新 |
+| Antigravity macOS 与 Windows | 在桌面 App 和常用的独立 IDE 检查 OAuth 登录、模型调用和应用内检查更新，确认业务和更新连接命中 `Google` |
+| Google 与 YouTube | 检查 AI Studio、Flow、NotebookLM、Google One，以及 YouTube 播放、缩略图和 Gemini 的共享媒体是否匹配 `Google` |
 | GPT | 登录、文字对话、上传图片/文件、生成并下载图片、语音对话 |
 | GitHub | 打开仓库、拉取代码、下载 Raw 和 Release 文件，核对 `GitHub` 组的节点 |
 | Instagram | 动态图片、Reels、Story、私信附件、上传 |
