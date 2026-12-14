@@ -6,7 +6,7 @@ Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用同一套分
 
 | 策略组名称（两端一致） | 服务 | Clash 自动测速和手选地区 | Clash 首次应用默认选择 |
 | --- | --- | --- | --- |
-| `影音社交` | X / Twitter、Facebook、Instagram | 香港、台湾、美国 | 香港自动测速 |
+| `影音社交` | X / Twitter、Instagram | 香港、台湾、美国 | 香港自动测速 |
 | `GitHub` | GitHub | 香港、台湾、美国 | 香港自动测速 |
 | `Google` | Antigravity、Gemini（网页、移动端和桌面端）、YouTube、Google 通用服务、Google One、Google Payments 和其他 Google AI | 台湾、美国 | 台湾自动测速 |
 | `TikTok` | TikTok | 台湾 | 台湾自动测速 |
@@ -21,7 +21,7 @@ rules/
   github.list
   google.list
   gpt.list
-  instagram-x-facebook.list
+  instagram-x.list
   tiktok.list
 licenses/
   LICENSE-MIT
@@ -32,7 +32,7 @@ mihomo/override.js
 README.md
 ```
 
-`.list` 使用三个客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR`、`IP-CIDR6` 和 `IP-ASN`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
+`.list` 使用三个客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR` 和 `IP-CIDR6`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
 
 ## 覆盖范围与来源
 
@@ -52,13 +52,13 @@ YouTube 网页、App、嵌入播放器、视频 CDN、图片及 API 域名统一
 
 ### 社交规则集改名
 
-Instagram、X 和 Facebook 使用 `instagram-x-facebook.list`，Mihomo 规则集名为 `prr-instagram-x-facebook`。从旧版升级时，先更新客户端模块或 JS，再刷新规则集。手动引用过 `instagram-x-youtube-facebook.list` 或 `prr-instagram-x-youtube-facebook` 的配置需要同步改名。
+Instagram 和 X 共用 `instagram-x.list`，Mihomo 规则集名为 `prr-instagram-x`，策略组仍为 `影音社交`。旧版引用的文件已移除，需先更新模块或脚本，再刷新规则集。手动配置请同步替换旧文件名和规则集名。
 
 | 客户端 | 本次升级位置 |
 | --- | --- |
-| Shadowrocket | 「配置 → 模块」更新 `routing.sgmodule`，启用后重新应用当前配置，再到「规则集 URL」刷新 `google.list` 和 `instagram-x-facebook.list`。 |
+| Shadowrocket | 「配置 → 模块」更新 `routing.sgmodule`，启用后重新应用当前配置，再到「规则集 URL」刷新 `instagram-x.list`。 |
 | Clash Verge Rev | 「订阅 → 右键当前订阅 → 扩展脚本」替换 `override.js` 并保存。重新激活订阅，在「规则 → 规则集合」更新全部。 |
-| Clash Party | 在「覆写」点击远程 `override.js` 条目的刷新按钮，或编辑本地覆写替换全文。确认覆写绑定当前订阅，再重新应用。 |
+| Clash Party | 在「覆写」点击远程 `override.js` 条目的刷新按钮，或编辑本地覆写替换全文。确认覆写绑定当前订阅，重新应用后刷新规则集。 |
 
 ### Gemini 订阅付款
 
@@ -68,7 +68,7 @@ Instagram、X 和 Facebook 使用 `instagram-x-facebook.list`，Mihomo 规则集
 
 ### ChatGPT 与社交服务
 
-2026-11-17 从原来的 32 条起步规则扩充为 1090 条。合并 blackmatrix7 和 v2fly/domain-list-community 的对应服务清单，并补充 OpenAI 官方网络说明及语音 IP。
+以下为保留服务在 2026-11-17 的扩充记录。合并 blackmatrix7 和 v2fly/domain-list-community 的对应服务清单，并补充 OpenAI 官方网络说明及语音 IP。
 
 | 服务 | 起步 → 2026-11-17 扩充 | 当时补充重点 |
 | --- | --- | --- |
@@ -76,12 +76,11 @@ Instagram、X 和 Facebook 使用 `instagram-x-facebook.list`，Mihomo 规则集
 | Instagram | 3 → 74 | 图片 CDN、私信短链、视频及相关服务域名 |
 | X / Twitter | 6 → 33 | 图片/视频 CDN、直播、登录、短链和 IP |
 | TikTok | 11 → 52 | `ibyteimg.com` 图片、私信贴纸、直播、上传、区域 CDN、Shop |
-| Facebook | 6 → 468 | 图片/视频、登录、消息/Messenger、CDN 和 Meta IP/ASN |
 
 扩充时使用了以下来源快照。
 
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script/tree/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Shadowrocket)，提交 `0b6897dc17e0c513d25449c935a9694818e32f0c`。
-- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/41504eae2a11f305fe88cfc605cf6c105a80bf5a/data)，提交 `41504eae2a11f305fe88cfc605cf6c105a80bf5a`；Facebook 另合并其 Messenger 清单。
+- [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community/tree/41504eae2a11f305fe88cfc605cf6c105a80bf5a/data)，提交 `41504eae2a11f305fe88cfc605cf6c105a80bf5a`。
 - [OpenAI 官方网络说明](https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps)与[语音 IP 数据](https://openai.com/chatgpt-voice.json)，后者的源数据时间为 `2026-11-16T01:33:53.175979+00:00`。
 
 去重时保留域名后缀覆盖范围，移除已被同一集合后缀完整覆盖的重复域名。GPT 的异步任务主机正则转为两个客户端都支持的 `chatgpt-async-webps-prod-` 关键词匹配，未加入整个 Azure 域名。
@@ -90,9 +89,9 @@ Instagram、X 和 Facebook 使用 `instagram-x-facebook.list`，Mihomo 规则集
 
 - GPT 保留 Auth0、Stripe、Sentry、WorkOS、Cloudflare 验证等共享依赖。这些域名被其他软件使用时也会命中 `GPT`。GPT 的图片和文件域名包含 `oaiusercontent.com`、`oaistatic.com` 及 Azure 存储和异步处理地址。字节系的 `ibyteimg.com` 由 TikTok 清单匹配。
 - 未采用 OpenAI 上游的 `IP-ASN,20473`：它覆盖 [Vultr 的网络](https://docs.vultr.com/vultr-ip-space)，会把无关云服务器一起划入 GPT。改用 OpenAI 官方发布的语音 IP 明细，并保留上游两条单 IP 规则。
-- TikTok 排除 CapCut、Trae、MarsCode、TikTok Music 的独立域名；X 排除独立的 `grok.com`；GPT 排除独立的 `sora.com`、`crixet.com`；Facebook 排除 WhatsApp、Oculus、Workplace 的独立域名。保留完成目标软件功能所用的共享依赖，因此这些其他软件访问共享域名时仍可能命中。
+- TikTok 排除 CapCut、Trae、MarsCode、TikTok Music 的独立域名；X 排除独立的 `grok.com`；GPT 排除独立的 `sora.com`、`crixet.com`。保留完成目标软件功能所用的共享依赖，因此这些其他软件访问共享域名时仍可能命中。
 - 共享文件按网络规则分流。TikTok 使用域名和关键词匹配。广告与统计条目和其他条目一样，由各自的策略组接管。
-- Instagram 和 Facebook 共享的 `fbcdn.net`、`fbsbx.com`、Meta IP 和 AS32934 都在影音社交清单。其他 Meta 服务访问相同资源时也会命中。ASN 匹配依赖客户端的 ASN 数据库。
+- 已移除 Facebook / Messenger 规则，包括共享的 Meta CDN、IP 和 AS32934。Instagram 使用这些共享资源时，将按后续规则分流。
 
 这些是已知依赖的扩充清单，无法保证未来所有功能或所有客户端版本永远不遗漏。此仓库保存的是上述来源的快照，**客户端刷新本仓库不等于实时合并上游变化**；上游新增域名、语音 IP 变更后仍需更新本仓库。
 
@@ -156,11 +155,11 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 
 手动和自动候选都按节点名称中的地区名、英文缩写或旗帜筛选。使用 `proxy-providers` 时，由各提供者执行健康检查。地区自动组没有候选节点时使用 `REJECT`，可以在业务组内改选有可用节点的选项。
 
-脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x-facebook` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
+脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
 
 ## 验收与维护
 
-访问 `github.com`、`gemini.google.com`、`aistudio.google.com`、`chatgpt.com`、`instagram.com`、`x.com`、`tiktok.com` 和 `facebook.com`，在连接日志中确认命中的组及选中的节点。测试前断开旧连接，确保客户端接管被测流量。
+访问 `github.com`、`gemini.google.com`、`aistudio.google.com`、`chatgpt.com`、`instagram.com`、`x.com` 和 `tiktok.com`，在连接日志中确认命中的组及选中的节点。测试前断开旧连接，确保客户端接管被测流量。
 
 除首页外，按实际使用功能逐项验收：
 
@@ -174,15 +173,12 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 | Instagram | 动态图片、Reels、Story、私信附件、上传 |
 | X | 登录、图片、视频、发帖附件、私信、Spaces |
 | TikTok | 视频播放、图片帖、私信贴纸、上传、直播、Shop（账号可用时） |
-| Facebook | 登录、动态图片、Reels、上传、Messenger 附件和通话 |
 
 语音、直播和通话还要求所选节点及客户端能承载相应流量。IP 条目使用 `no-resolve`，在目的 IP 已知时参与匹配。必要时检查节点的 UDP 支持。
 
 TikTok 的出口由 `TikTok` 选择，账号地区、SIM 和定位由客户端和设备各自管理。
 
 增删域名时编辑对应的 `.list`。修改分流映射时同步更新 Shadowrocket 模块和 Clash 脚本。停用时在客户端关闭模块或取消覆写关联，再重新应用原配置。
-
-此前用 Mihomo v1.19.34 验证了五份清单共 1354 条规则，通过 54 项本机匹配检查。iOS 实机以 Shadowrocket 的连接日志为准。
 
 ## 格式与域名参考
 

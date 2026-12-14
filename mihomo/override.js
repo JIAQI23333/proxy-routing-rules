@@ -10,7 +10,7 @@ function main(config) {
   // GitHub must precede service keywords.
   var routes = [
     { id: "github", group: "GitHub", legacy: "香港-GitHub", regions: ["hk", "tw", "us"] },
-    { id: "instagram-x-facebook", group: "影音社交", legacy: "香港-影音社交", regions: ["hk", "tw", "us"] },
+    { id: "instagram-x", group: "影音社交", legacy: "香港-影音社交", regions: ["hk", "tw", "us"] },
     { id: "google", group: "Google", legacy: "台湾-Google", regions: ["tw", "us"] },
     { id: "tiktok", group: "TikTok", legacy: "台湾-TikTok", regions: ["tw"] },
     { id: "gpt", group: "GPT", legacy: "美国-GPT", regions: ["tw", "us"] }
@@ -49,7 +49,10 @@ function main(config) {
     "香港手动", "香港自动", "台湾手动", "美国手动", "美国自动", "GPT-美国自动",
     "GPT-美国手动", "Instagram-香港手动", "X-香港手动", "TikTok-台湾手动", "Facebook-香港手动"
   ]));
-  var renamedProviders = { "prr-instagram-x-youtube-facebook": "prr-instagram-x-facebook" };
+  var renamedProviders = {
+    "prr-instagram-x-facebook": "prr-instagram-x",
+    "prr-instagram-x-youtube-facebook": "prr-instagram-x"
+  };
   var retiredProviders = ["prr-instagram", "prr-x", "prr-facebook", "prr-instagram-x-youtube-facebook-gemini"]
     .concat(Object.keys(renamedProviders));
   var providerNames = new Set(routes.map(function (route) { return "prr-" + route.id; }).concat(retiredProviders));
