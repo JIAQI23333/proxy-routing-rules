@@ -1,8 +1,11 @@
 #!name=个人分流规则
-#!desc=按服务分流至 GitHub、影音社交、Google（含 Gemini、Antigravity 和 YouTube）、TikTok 和 GPT 策略组。
+#!desc=按服务分流至 GitHub、影音社交、Google（含 Gemini、Antigravity 和 YouTube）、TikTok、GPT 和部落冲突（国际服）策略组。
 
 # This module references existing local groups; it contains no proxy credentials.
 [Rule]
+DOMAIN-SUFFIX,clashofclans.com,部落冲突
+DOMAIN,clashofclans.inbox.supercell.com,部落冲突
+DOMAIN,clashofclans-api.inbox.supercell.com,部落冲突
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/github.list,GitHub
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/instagram-x.list,影音社交
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/google.list,Google
