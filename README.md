@@ -2,7 +2,7 @@
 
 > 本仓库暂时只为我自己的设备、订阅和使用习惯优化维护。
 
-Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用五份通用分流规则，各设备独立选择节点。Shadowrocket 专用服务另放在 `shadowrocket/rules/`，不由 Mihomo 加载。
+Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用六份通用分流规则（其中 BOOTH 固定直连），各设备独立选择节点。Shadowrocket 专用服务另放在 `shadowrocket/rules/`，不由 Mihomo 加载。
 
 | 策略组名称（两端一致） | 服务 | Clash 自动测速和手选地区 | Clash 首次应用默认选择 |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ Clash 各组独立选择地区自动测速或固定节点。小火箭使用同�
 
 ```text
 rules/
+  booth.list
   github.list
   google.list
   gpt.list
@@ -38,6 +39,14 @@ README.md
 `.list` 使用三个客户端共同支持的 `DOMAIN`、`DOMAIN-SUFFIX`、`DOMAIN-KEYWORD`、`IP-CIDR` 和 `IP-CIDR6`。客户端配置负责把每份清单指向相应的业务组。仓库只存公开规则和配置逻辑，节点、订阅地址、密码和 Token 留在客户端。
 
 ## 覆盖范围与来源
+
+### BOOTH（直连）
+
+`booth.list` 由三个客户端共同使用，固定走 `DIRECT`，排在其他项目规则之前。BOOTH 店铺、购物车、账户、商品资源及下载，pixiv 账号登录、账号门户、pixivcoban 和 CDN 均覆盖。支付依赖包括 PayPal、楽天ペイ、PayPay、atone、econtext（银行及便利店支付）、みんなの銀行、ゆうちょ银行和已知验证码专用域。共享支付域访问其他商家时也走直连。[BOOTH 官方支付方式](https://booth.pm/payment) · [购物指南](https://booth.pm/customer_guide) · [3D Secure 2.0](https://booth.pm/announcements/792)
+
+信用卡发卡行的 3D Secure 页面因卡而异；无法预知所有银行域名，不泛化到全部云服务。建议用 pixiv 自有账号或邮件登录；Google、X、Apple 等第三方 OAuth 保留原有独立分流，避免影响 GPT、Gemini 或社交服务。需要全程直连的第三方登录／银行验证可在结账时临时使用直连模式（注意其他流量也会直连），或根据实际连接日志补充精确域名。不会停用验证码、TLS 或支付认证。
+
+首次添加：Shadowrocket 更新模块并刷新 `booth.list`；Clash Verge Rev / Clash Party 更新 `override.js` 后重新应用订阅及刷新规则集。现有五个代理组保持不变。
 
 ### GitHub
 
@@ -102,7 +111,7 @@ Instagram 和 X 共用 `instagram-x.list`，Mihomo 规则集名为 `prr-instagra
 
 ```text
 1. 使用 JIAQI23333/proxy-routing-rules 公开仓库的 main 分支。
-2. 维护五份 rules/*.list，供三个客户端共用。
+2. 维护六份 rules/*.list，供三个客户端共用。
 3. Shadowrocket 按表建立或重命名五个组，核对候选节点地区，再更新并启用 routing.sgmodule。
 4. Clash Party 导入 override.js 为 JavaScript 覆写，绑定当前订阅并重新应用。
 5. Clash Verge Rev 将同一份 override.js 全文粘贴到当前订阅的扩展脚本并保存。
@@ -135,7 +144,7 @@ Instagram 和 X 共用 `instagram-x.list`，Mihomo 规则集名为 `prr-instagra
    https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/shadowrocket/routing.sgmodule
    ```
 
-3. 使用或编译当前配置，确认五份通用规则及部落冲突专用规则集均已下载。将全局路由设为「配置」，检查各组当前节点后重新连接。
+3. 使用或编译当前配置，确认六份通用规则及部落冲突专用规则集均已下载。将全局路由设为「配置」，检查各组当前节点后重新连接。
 4. 其他模块如引用旧影音社交清单，请同步更新。已有多个模块匹配相同域名时，按连接日志核对模块顺序。
 
 增删域名或 IP 后，在「规则集 URL」刷新资源，再使用或编译当前配置。模块有改动时，更新模块后重新应用配置。
@@ -153,7 +162,7 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 1. 打开新版 `override.js` 并复制全文。升级前记下各组已固定的节点。
 2. 在「订阅」中右键当前订阅，打开「扩展脚本」，粘贴脚本全文并保存。若扩展中还有其他自定义逻辑，先备份，再将新版项目逻辑与这些自定义逻辑合并到同一个 `main(config)`。
 3. 切换到「规则」模式，在「代理」页确认五个业务组。如果界面未刷新，回到「订阅」点「重新激活订阅」。改名后，在对应的新组里重新选择之前固定的节点。 [Verge 扩展文档](https://www.clashverge.dev/guide/extend.html) · [保存与重新应用](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/pages/profiles.tsx)
-4. 在「规则 → 规则集合」核对五个以 `prr-` 开头的规则集。Mihomo 每 `86400` 秒刷新五份 `.list`。增删清单中的域名或 IP 后，可点「更新全部」立即拉取。策略组、默认地区或规则顺序改动时，重复第 2 步更新本地脚本。 [Verge 规则集合界面](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/components/rule/provider-button.tsx)
+4. 在「规则 → 规则集合」核对六个以 `prr-` 开头的规则集。Mihomo 每 `86400` 秒刷新六份 `.list`。增删清单中的域名或 IP 后，可点「更新全部」立即拉取。策略组、默认地区或规则顺序改动时，重复第 2 步更新本地脚本。 [Verge 规则集合界面](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.5.10/src/components/rule/provider-button.tsx)
 
 ### Clash Party 导入或升级
 
@@ -165,7 +174,7 @@ https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/mihomo/ove
 
 手动和自动候选都按节点名称中的地区名、英文缩写或旗帜筛选。使用 `proxy-providers` 时，由各提供者执行健康检查。地区自动组没有候选节点时使用 `REJECT`，可以在业务组内改选有可用节点的选项。
 
-脚本把本项目的五条 `RULE-SET` 放到原规则前面。`prr-instagram-x` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
+脚本把本项目的六条 `RULE-SET` 放到原规则前面，其中 `prr-booth` 固定为 `DIRECT` 并优先匹配，不创建新代理组。`prr-instagram-x` 对应 `影音社交`，`prr-github` 对应 `GitHub`。自定义规则或组若引用了旧组名或旧的独立社交规则集，请同步更新。其他覆写若在之后重写规则或代理组，需核对执行顺序。Verge 可在「订阅」点「查看运行时订阅」，核对最终生成的规则和策略组。订阅中声明的组或节点若与项目组同名，脚本会保留原配置，并在脚本日志中列出冲突名称。
 
 ## 验收与维护
 

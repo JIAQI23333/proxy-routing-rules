@@ -1,0 +1,37 @@
+# NAME: BOOTH - DIRECT
+# UPDATED: 2026-12-29
+# SOURCE: https://booth.pm/payment
+# SOURCE: https://booth.pm/customer_guide
+# SOURCE: https://booth.pm/announcements/792
+# SOURCE: https://developer.paypal.com/sdk/js/v5/best-practices/
+# SOURCE: https://checkout.rakuten.co.jp/
+# SOURCE: https://www.minna-no-ginko.com/branches/baas-pixiv/
+
+# BOOTH storefront, account, asset, API, purchased-file download hosts.
+DOMAIN-SUFFIX,booth.pm
+# pixiv account portal, identity, verification, help, pixivcoban and CDN.
+DOMAIN-SUFFIX,pixiv.net
+DOMAIN-SUFFIX,pximg.net
+DOMAIN-SUFFIX,pixiv.help
+DOMAIN-SUFFIX,pixiv.me
+DOMAIN,booth.fanbox.cc
+DOMAIN,p-payment.fanbox.cc
+# Dedicated reCAPTCHA hostname (shared by other sites; Google/SNS OAuth unchanged).
+DOMAIN-SUFFIX,recaptcha.net
+
+# Payment providers listed by BOOTH; permissions and availability vary by country.
+# These shared payment provider domains will also be DIRECT on other merchants.
+DOMAIN-SUFFIX,paypal.com
+DOMAIN-SUFFIX,paypalobjects.com
+DOMAIN-SUFFIX,checkout.rakuten.co.jp
+DOMAIN-SUFFIX,id.rakuten.co.jp
+DOMAIN-SUFFIX,pay.rakuten.co.jp
+DOMAIN,point.widget.rakuten.co.jp
+DOMAIN-SUFFIX,paypay.ne.jp
+DOMAIN-SUFFIX,atone.be
+DOMAIN-SUFFIX,econtext.jp
+DOMAIN-SUFFIX,minna-no-ginko.com
+DOMAIN-SUFFIX,jp-bank.japanpost.jp
+# Credit-card 3-D Secure, bank-specific ACS, and third-party OAuth may redirect
+# to issuer-specific or shared domains that cannot be scoped by merchant.
+# Use native pixiv login, and review sanitized hostnames for new payment redirects.

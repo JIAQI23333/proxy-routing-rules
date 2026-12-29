@@ -1,8 +1,9 @@
 #!name=个人分流规则
-#!desc=按服务分流至 GitHub、影音社交、Google（含 Gemini、Antigravity 和 YouTube）、TikTok、GPT 和部落冲突（国际服）策略组。
+#!desc=BOOTH（含 pixiv 登录及支付）直连；按服务分流至 GitHub、影音社交、Google（含 Gemini、Antigravity 和 YouTube）、TikTok、GPT 和部落冲突（国际服）策略组。
 
 # This module references existing local groups; it contains no proxy credentials.
 [Rule]
+RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/booth.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/shadowrocket/rules/clashofclans.list,部落冲突
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/github.list,GitHub
 RULE-SET,https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/rules/instagram-x.list,影音社交

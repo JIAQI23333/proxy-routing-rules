@@ -16,6 +16,9 @@ function main(config) {
     { id: "gpt", group: "GPT", legacy: "美国-GPT", regions: ["tw", "us"] }
   ];
 
+  // Direct services are rules only, not additional selectable proxy groups.
+  var allRoutes = [{ id: "booth", group: "DIRECT" }].concat(routes);
+
   // The first region is the default. Other eligible nodes stay directly selectable.
   var serviceGroups = routes.map(function (route) {
     var candidates = route.regions.map(function (region) { return regions[region]; });
@@ -55,7 +58,7 @@ function main(config) {
   };
   var retiredProviders = ["prr-instagram", "prr-x", "prr-facebook", "prr-instagram-x-youtube-facebook-gemini"]
     .concat(Object.keys(renamedProviders));
-  var providerNames = new Set(routes.map(function (route) { return "prr-" + route.id; }).concat(retiredProviders));
+  var providerNames = new Set(allRoutes.map(function (route) { return "prr-" + route.id; }).concat(retiredProviders));
   var originalProviders = config["rule-providers"] || {};
   var originalGroups = config["proxy-groups"] || [];
   var installedRules = new Set();
@@ -116,7 +119,7 @@ function main(config) {
   });
   var providers = Object.assign({}, originalProviders);
   retiredProviders.forEach(function (name) { delete providers[name]; });
-  var newRules = routes.map(function (route) {
+  var newRules = allRoutes.map(function (route) {
     var provider = "prr-" + route.id;
     providers[provider] = {
       type: "http",
