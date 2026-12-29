@@ -1,0 +1,27 @@
+# NAME: Clash of Clans (International) - Shadowrocket only
+# UPDATED: 2026-12-29
+# SOURCE: Supercell official domains https://supercell.com/en/our-domains/
+# SOURCE: Local connection-log audit (hostnames only)
+# SOURCE: https://github.com/ntop/ndpi/issues/3258
+# SOURCE: https://github.com/v2fly/domain-list-community/issues/3165
+
+# Game servers, content and game-specific inbox.
+DOMAIN-SUFFIX,clashofclans.com
+DOMAIN,clashofclans.inbox.supercell.com
+DOMAIN,clashofclans-api.inbox.supercell.com
+DOMAIN,clash-static.inbox.supercell.com
+
+# Shared Supercell services used by the international game.
+DOMAIN-SUFFIX,id.supercell.com
+DOMAIN-SUFFIX,supercellid.com
+DOMAIN,accounts.supercell.com
+DOMAIN-SUFFIX,social.supercell.com
+DOMAIN,cdn.supercell.com
+DOMAIN,init.mkt.supercell.com
+DOMAIN,inventory.mtech.supercell.com
+DOMAIN,collector.snowplow.supercell.com
+
+# Exact third-party endpoints observed during game startup.
+# These endpoints are shared; do not expand to all Sentry/Usercentrics domains.
+DOMAIN,o315582.ingest.sentry.io
+DOMAIN,api.usercentrics.eu

@@ -2,7 +2,7 @@
 
 > 本仓库暂时只为我自己的设备、订阅和使用习惯优化维护。
 
-Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用同一套分流规则，各设备独立选择节点。
+Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用五份通用分流规则，各设备独立选择节点。Shadowrocket 专用服务另放在 `shadowrocket/rules/`，不由 Mihomo 加载。
 
 | 策略组名称（两端一致） | 服务 | Clash 自动测速和手选地区 | Clash 首次应用默认选择 |
 | --- | --- | --- | --- |
@@ -27,7 +27,10 @@ licenses/
   LICENSE-MIT
   LICENSE-GPL-2.0
   LICENSE-v2fly-MIT
-shadowrocket/routing.sgmodule
+shadowrocket/
+  routing.sgmodule
+  rules/
+    clashofclans.list
 mihomo/override.js
 README.md
 ```
@@ -107,6 +110,13 @@ Instagram 和 X 共用 `instagram-x.list`，Mihomo 规则集名为 `prr-instagra
 7. 更新服务域名时修改对应的 .list，客户端刷新涉及的规则集。
 ```
 
+## Shadowrocket 专用规则集维护
+
+- `rules/`：三端共用清单；仅 Shadowrocket 使用的新服务规则统一放入 `shadowrocket/rules/<service>.list`，并在 `shadowrocket/routing.sgmodule` 添加相应 RULE-SET。不要在 Mihomo 覆写中引用这些专用清单。
+- 部落冲突国际服使用已有的 `部落冲突` 策略组。必须先在小火箭中建立该组并选择节点，再更新模块和规则集。清单覆盖游戏域名、收件箱、Supercell ID、社交资源、营销初始化与诊断服务；共享 Supercell 端点也可能被其他 Supercell 游戏使用。
+- 保留两个游戏启动时观察到的精确第三方诊断/同意管理主机（Sentry 和 Usercentrics），其他使用相同主机的 App 也会命中；不扩展到第三方服务的全部域名，也不改 Apple/Game Center 路由。规则根据连接记录及公开来源维护，新的依赖需继续用实际日志核对。
+- 首次升级：更新 `routing.sgmodule` 后刷新新建的 [clashofclans.list](shadowrocket/rules/clashofclans.list)，重新应用配置并重新启动游戏。后续仅增删该清单内容时，刷新对应规则集即可。
+
 ## Shadowrocket
 
 1. 备份当前配置。在「配置 → 当前配置的 ⓘ → 代理分组」重命名下表中的现有组，沿用各组的候选节点和选点方式。新配置可直接按表建立五个组，手选用 `select`，自动测速用 `url-test`。若配置、自定义规则或其他模块引用了旧组名，同步更新引用。
@@ -125,7 +135,7 @@ Instagram 和 X 共用 `instagram-x.list`，Mihomo 规则集名为 `prr-instagra
    https://raw.githubusercontent.com/JIAQI23333/proxy-routing-rules/main/shadowrocket/routing.sgmodule
    ```
 
-3. 使用或编译当前配置，确认五份规则均已下载。将全局路由设为「配置」，检查各组当前节点后重新连接。
+3. 使用或编译当前配置，确认五份通用规则及部落冲突专用规则集均已下载。将全局路由设为「配置」，检查各组当前节点后重新连接。
 4. 其他模块如引用旧影音社交清单，请同步更新。已有多个模块匹配相同域名时，按连接日志核对模块顺序。
 
 增删域名或 IP 后，在「规则集 URL」刷新资源，再使用或编译当前配置。模块有改动时，更新模块后重新应用配置。
