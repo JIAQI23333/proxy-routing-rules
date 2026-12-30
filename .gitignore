@@ -1,0 +1,19 @@
+# Local/private troubleshooting artifacts — never commit raw evidence.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.har
+*.pcap
+*.pcapng
+*.log
+.env
+.env.*
+*.key
+*.pem
+.DS_Store

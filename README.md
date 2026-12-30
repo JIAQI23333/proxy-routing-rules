@@ -14,6 +14,8 @@ Shadowrocket（小火箭）、Clash Party 和 Clash Verge Rev 共用六份通用
 
 Clash 各组独立选择地区自动测速或固定节点。小火箭使用同名策略组，沿用设备上已有的候选节点和选点方式。
 
+维护与新增规则时请先阅读 [AGENTS.md](AGENTS.md)（目录约定、隐私红线、测试及发布流程）；历史变更请查看 Git 提交记录。
+
 ## 文件
 
 ```text
@@ -33,6 +35,7 @@ shadowrocket/
   rules/
     clashofclans.list
 mihomo/override.js
+AGENTS.md
 README.md
 ```
 
